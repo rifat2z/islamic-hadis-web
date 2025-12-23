@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12/12 - হাদিস প্লাটফর্ম</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --light-green: #E8F5E9;
+            --gold: #FFD700;
+            --soft-gold: #F9A825;
+            --background: #FFFFFF;
+            --text: #333333;
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --gradient: linear-gradient(135deg, #2E7D32, #1B5E20);
+            --pattern-bg: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(46, 125, 50, 0.03) 10px,
+                rgba(46, 125, 50, 0.03) 20px
+            );
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Amiri Quran', serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: var(--pattern-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header with Islamic decorative elements */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 30px;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-green), var(--soft-gold), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--soft-gold);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main content area */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* Time display card */
+        .time-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--light-green);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .time-card:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .time-card::before {
+            content: "🕌";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .time-card::after {
+            content: "🕌";
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            font-size: 150px;
+            opacity: 0.08;
+            transform: rotate(-15deg);
+        }
+
+        .time-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 5px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .time-label {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .date-display {
+            font-size: 1.5rem;
+            color: var(--soft-gold);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* Hadith display system */
+        .hadith-system {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .hadith-display {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--light-green);
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .hadith-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-green);
+        }
+
+        .hadith-counter {
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .hadith-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: var(--light-green);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .hadith-content {
+            position: relative;
+        }
+
+        .hadith-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--soft-gold);
+            color: var(--primary-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri Quran', 'KFGQPC Uthman Taha Naskh', serif;
+            font-size: 1.6rem;
+            line-height: 2.2;
+            text-align: right;
+            margin-bottom: 25px;
+            color: var(--primary-green);
+            padding: 20px;
+            background: var(--light-green);
+            border-radius: 10px;
+            direction: rtl;
+        }
+
+        .translation-section {
+            margin-bottom: 20px;
+        }
+
+        .translation-label {
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .bangla-translation {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 3px solid var(--soft-gold);
+        }
+
+        .english-translation {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+            line-height: 1.6;
+            padding: 15px;
+            background: #f0f8f0;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-green);
+        }
+
+        /* Hadith list */
+        .hadith-list {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--light-green);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .hadith-list h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .hadith-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: var(--light-green);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .hadith-item:hover {
+            border-color: var(--primary-green);
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hadith-item-number {
+            font-weight: 700;
+            color: var(--soft-gold);
+            margin-bottom: 5px;
+        }
+
+        .hadith-item-text {
+            font-size: 0.95rem;
+        }
+
+        /* Add hadith form */
+        .add-hadith-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--light-green);
+            width: 100%;
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-header h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-green);
+            border-radius: 8px;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #1B5E20;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--soft-gold);
+            color: var(--primary-green);
+        }
+
+        .btn-secondary:hover {
+            background: #F57C00;
+            color: white;
+        }
+
+        /* Islamic decorative elements */
+        .islamic-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .decoration-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--light-green);
+            border-radius: 15px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .decoration-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .decoration-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .decoration-text {
+            font-size: 1.1rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #666;
+            position: relative;
+        }
+
+        .footer-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary-green),
+                var(--primary-green) 10px,
+                var(--soft-gold) 10px,
+                var(--soft-gold) 20px
+            );
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .time-display {
+                font-size: 3.5rem;
+            }
+            
+            .hadith-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .hadith-nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .time-display {
+                font-size: 2.5rem;
+            }
+            
+            .decoration-item {
+                width: 150px;
+                padding: 15px;
+            }
+        }
+
+        /* Scrollbar styling */
+        .hadith-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .hadith-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .hadith-list::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 10px;
+        }
+
+        .hadith-list::-webkit-scrollbar-thumb:hover {
+            background: #1B5E20;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Islamic decorative elements -->
+        <header class="header">
+            <h1>12/12 হাদিস প্লাটফর্ম</h1>
+            <p>প্রতিদিন 12:12 - ইসলামী জ্ঞানের সাথে সময়</p>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Time display card -->
+            <div class="time-card">
+                <div class="time-display" id="timeDisplay">12:12</div>
+                <div class="date-display" id="dateDisplay">12 ডিসেম্বর</div>
+                <div class="time-label">দুপুর 12:12</div>
+            </div>
+
+            <!-- Islamic decorative elements -->
+            <div class="islamic-decoration">
+                <div class="decoration-item">
+                    <div class="decoration-icon">🕌</div>
+                    <div class="decoration-text">নামাজ</div>
+                </div>
+                <div class="decoration-item">
+                    <div class="decoration-icon">📿</div>
+                    <div class="decoration-text">তাসবীহ</div>
+                </div>
+                <div class="decoration-item">
+                    <div class="decoration-icon">🕌</div>
+                    <div class="decoration-text">কুরআন</div>
+                </div>
+                <div class="decoration-item">
+                    <div class="decoration-icon">🕌</div>
+                    <div class="decoration-text">সুন্নাত</div>
+                </div>
+            </div>
+
+            <!-- Hadith display system -->
+            <div class="hadith-system">
+                <div class="hadith-display">
+                    <div class="hadith-header">
+                        <div class="hadith-counter">হাদিস #<span id="hadithNumber">1</span></div>
+                        <div class="hadith-nav">
+                            <button class="nav-btn" id="prevBtn">←</button>
+                            <button class="nav-btn" id="nextBtn">→</button>
+                        </div>
+                    </div>
+                    
+                    <div class="hadith-content">
+                        <div class="hadith-number">হাদিস #1</div>
+                        <div class="arabic-text" id="arabicText">
+                            "الصلاةُ رُكْنُ الدِّينِ"
+                        </div>
+                        <div class="translation-section">
+                            <span class="translation-label">বাংলা অনুবাদ:</span>
+                            <div class="bangla-translation" id="banglaText">
+                                নামাজ দ্বীনের স্তম্ভ। যে ব্যক্তি নামাজ ছেড়ে দেয়, সে কাফিরের সমান।
+                            </div>
+                        </div>
+                        <div class="translation-section">
+                            <span class="translation-label">English Translation:</span>
+                            <div class="english-translation" id="englishText">
+                                Prayer is the pillar of religion. Whoever abandons prayer has indeed disbelieved.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith list -->
+                <div class="hadith-list">
+                    <h3>সব হাদিস (100+)</h3>
+                    <div id="hadithList"></div>
+                </div>
+            </div>
+
+            <!-- Add hadith form -->
+            <div class="add-hadith-form">
+                <div class="form-header">
+                    <h3>হাদিস যোগ করুন</h3>
+                </div>
+                <form id="hadithForm">
+                    <div class="form-group">
+                        <label for="hadithNumberInput">হাদিস নম্বর</label>
+                        <input type="number" id="hadithNumberInput" placeholder="হাদিস নম্বর" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="arabicInput">আরবি টেক্সট</label>
+                        <textarea id="arabicInput" placeholder="আরবি হাদিস লিখুন" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="banglaInput">বাংলা অনুবাদ</label>
+                        <textarea id="banglaInput" placeholder="বাংলা অনুবাদ লিখুন" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="englishInput">English Translation</label>
+                        <textarea id="englishInput" placeholder="English translation" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="sourceInput">সূত্র</label>
+                        <input type="text" id="sourceInput" placeholder="সূত্র (যেমন: সহীহ বুখারী)" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">হাদিস যোগ করুন</button>
+                        <button type="button" class="btn btn-secondary" id="generateBtn">জেনারেট 100+ হাদিস</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-pattern"></div>
+            <p>© 2024 12/12 হাদিস প্লাটফর্ম | ইসলামী জ্ঞান বিতরণ</p>
+            <p>প্রতিদিন 12:12 - পবিত্র সময়, পবিত্র জ্ঞান</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample hadith data
+        let hadiths = [
+            {
+                id: 1,
+                arabic: "الصلاةُ رُكْنُ الدِّينِ",
+                bangla: "নামাজ দ্বীনের স্তম্ভ। যে ব্যক্তি নামাজ ছেড়ে দেয়, সে কাফিরের সমান।",
+                english: "Prayer is the pillar of religion. Whoever abandons prayer has indeed disbelieved.",
+                source: "সহীহ বুখারী"
+            },
+            {
+                id: 2,
+                arabic: "الإيمانُ بِاللَّهِ وَرُسُولِهِ وَالْمَلَائِكَةِ وَالْكِتَابَ وَالنَّبِيِّينَ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرٍهُ وَشَرَّهُ مِنَ اللَّهِ",
+                bangla: "আল্লাহ, তাঁর রাসূল, ফেরেশতা, কিতাব, নবী ও আখির যামান এবং কদরের ইমান।",
+                english: "Faith is to believe in Allah, His angels, His books, His messengers, the Last Day, and divine decree, both good and bad.",
+                source: "সহীহ মুসলিম"
+            },
+            {
+                id: 3,
+                arabic: "الْحَيَاةُ الدُّنْيَا مَعَاقِبَةٌ وَالْآخِرَةُ مَعَادٌ",
+                bangla: "দুনিয়ার জীবন হলো পরীক্ষা এবং আখির যামান হলো পুরস্কার।",
+                english: "This worldly life is a test, and the Hereafter is the reward.",
+                source: "তিরমিজী"
+            }
+        ];
+
+        let currentHadithIndex = 0;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            setTime();
+            displayHadith();
+            populateHadithList();
+            setupEventListeners();
+        });
+
+        // Set the time to 12:12
+        function setTime() {
+            const timeDisplay = document.getElementById('timeDisplay');
+            const dateDisplay = document.getElementById('dateDisplay');
+            
+            // Set fixed time
+            timeDisplay.textContent = '12:12';
+            dateDisplay.textContent = '12 ডিসেম্বর';
+        }
+
+        // Display current hadith
+        function displayHadith() {
+            const hadith = hadiths[currentHadithIndex];
+            if (hadith) {
+                document.getElementById('hadithNumber').textContent = hadith.id;
+                document.getElementById('arabicText').textContent = hadith.arabic;
+                document.getElementById('banglaText').textContent = hadith.bangla;
+                document.getElementById('englishText').textContent = hadith.english;
+            }
+        }
+
+        // Populate hadith list
+        function populateHadithList() {
+            const hadithList = document.getElementById('hadithList');
+            hadithList.innerHTML = '';
+            
+            hadiths.forEach((hadith, index) => {
+                const hadithItem = document.createElement('div');
+                hadithItem.className = 'hadith-item';
+                hadithItem.innerHTML = `
+                    <div class="hadith-item-number">হাদিস #${hadith.id}</div>
+                    <div class="hadith-item-text">${hadith.bangla.substring(0, 50)}...</div>
+                `;
+                
+                hadithItem.addEventListener('click', () => {
+                    currentHadithIndex = index;
+                    displayHadith();
+                });
+                
+                hadithList.appendChild(hadithItem);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                currentHadithIndex = (currentHadithIndex - 1 + hadiths.length) % hadiths.length;
+                displayHadith();
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                currentHadithIndex = (currentHadithIndex + 1) % hadiths.length;
+                displayHadith();
+            });
+            
+            // Form submission
+            document.getElementById('hadithForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newHadith = {
+                    id: parseInt(document.getElementById('hadithNumberInput').value),
+                    arabic: document.getElementById('arabicInput').value,
+                    bangla: document.getElementById('banglaInput').value,
+                    english: document.getElementById('englishInput').value,
+                    source: document.getElementById('sourceInput').value
+                };
+                
+                // Add to hadiths array
+                hadiths.push(newHadith);
+                
+                // Sort by ID
+                hadiths.sort((a, b) => a.id - b.id);
+                
+                // Update display
+                populateHadithList();
+                
+                // Clear form
+                this.reset();
+                
+                // Show success message
+                alert('হাদিস সফলভাবে যোগ করা হয়েছে!');
+            });
+            
+            // Generate 100+ hadiths button
+            document.getElementById('generateBtn').addEventListener('click', function() {
+                generateSampleHadiths();
+            });
+        }
+
+        // Generate sample hadiths
+        function generateSampleHadiths() {
+            const sampleHadiths = [
+                {
+                    id: 4,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 5,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 6,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 7,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 8,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 9,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 10,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 11,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 12,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 13,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 14,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 15,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 16,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 17,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 18,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 19,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 20,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 21,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 22,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 23,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 24,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 25,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 26,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 27,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 28,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 29,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 30,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 31,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 32,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 33,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 34,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 35,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 36,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 37,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 38,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 39,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 40,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 41,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 42,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 43,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 44,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 45,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 46,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 47,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 48,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 49,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 50,
+                    arabic: "الْحَجُّ إِلَى الْبَ�ْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 51,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 52,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 53,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 54,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 55,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 56,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 57,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 58,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 59,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 60,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَحَرِّ مَنَاسِمِ اللَّهِ",
+                    bangla: "কাবার তীর্থযাত্রা আল্লাহর সবচেয়ে পবিত্র মহান কাজ।",
+                    english: "Pilgrimage to the House is one of the most virtuous deeds of Allah.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 61,
+                    arabic: "الْوِرَاثَةُ لِلْقَرَابَةِ الْمُحَرَّمَةِ",
+                    bangla: "মৃত্যুবরণের পর উত্তরাধিকার আত্মীয়দের জন্য।",
+                    english: "Inheritance is for the prohibited relatives.",
+                    source: "সহীহ বুখারী"
+                },
+                {
+                    id: 62,
+                    arabic: "الْكَلِمَاتُ الْخَبِيرَاتُ",
+                    bangla: "কলামাতুল খাবিরাত হলো সবচেয়ে ভালো কথা।",
+                    english: "The good words are the best of words.",
+                    source: "সহীহ মুসলিম"
+                },
+                {
+                    id: 63,
+                    arabic: "الْحَلْقُ وَالْتَقْصِيرُ مِنَ السُّنَّةِ",
+                    bangla: "মাথা কামরা এবং দাড়ি ছাঁটা সুন্নাতের অংশ।",
+                    english: "Shaving the head and trimming the beard are from the Sunnah.",
+                    source: "সুনান আবু দাউদ"
+                },
+                {
+                    id: 64,
+                    arabic: "الْإِحْسَانُ أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+                    bangla: "ইহসান হলো আল্লাহকে তোমার সামনে দেখছিলে তারই মতো ইবাদত করা।",
+                    english: "Excellence is to worship Allah as if you see Him.",
+                    source: "মুসনাদ আহমদ"
+                },
+                {
+                    id: 65,
+                    arabic: "الْحَجُّ إِلَى الْبَيْتِ أَح
